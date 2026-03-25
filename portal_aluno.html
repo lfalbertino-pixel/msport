@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GmSports Academia</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07090e;--bg2:#0d1020;--surface:#111521;--surface2:#171c2e;--border:rgba(255,255,255,0.07);--accent:#00d4ff;--accent2:#c8ff00;--accent3:#ff4d6d;--text:#e8f0ff;--muted:#5a6a90;--FD:'Bebas Neue',cursive;--FB:'Outfit',sans-serif;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{font-family:var(--FB);background:var(--bg);color:var(--text);overflow-x:hidden;}
+.screen{display:none;}.screen.active{display:block;}
+
+/* NAV */
+.lp-nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 60px;height:72px;background:rgba(7,9,14,0.88);backdrop-filter:blur(20px);border-bottom:1px solid rgba(0,212,255,0.08);}
+.brand{display:flex;align-items:center;gap:12px;}
+.brand-icon{width:42px;height:42px;background:linear-gradient(135deg,#00d4ff,#0077cc);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 0 20px rgba(0,212,255,0.3);}
+.brand-name{font-family:var(--FD);font-size:26px;letter-spacing:3px;color:#fff;}
+.brand-name span{color:var(--accent);}
+.lp-links{display:flex;gap:4px;}
+.lp-link{padding:8px 18px;border-radius:8px;font-size:14px;font-weight:500;color:var(--muted);cursor:pointer;border:none;background:none;transition:color 0.2s;font-family:var(--FB);}
+.lp-link:hover{color:var(--text);}
+.nav-cta{padding:10px 24px;border-radius:10px;border:none;background:linear-gradient(135deg,#00d4ff,#0077cc);color:#fff;font-family:var(--FB);font-weight:700;font-size:14px;cursor:pointer;transition:all 0.2s;box-shadow:0 4px 16px rgba(0,212,255,0.25);}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,212,255,0.4);}
+
+/* HERO */
+.lp-hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:120px 60px 80px;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 70% 50%,rgba(0,212,255,0.06),transparent 70%),radial-gradient(ellipse 50% 40% at 20% 80%,rgba(200,255,0,0.04),transparent 70%),radial-gradient(ellipse 60% 50% at 50% 0%,rgba(0,50,100,0.3),transparent 60%);}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,212,255,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.035) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 80% at 60% 50%,black,transparent);}
+.hero-content{position:relative;z-index:2;max-width:640px;}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);border-radius:20px;padding:6px 16px;font-size:12px;font-weight:600;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:24px;}
+.hero-title{font-family:var(--FD);font-size:clamp(64px,8vw,100px);line-height:.93;letter-spacing:2px;margin-bottom:24px;}
+.hero-title .t2{color:var(--accent);}
+.hero-title .t3{-webkit-text-stroke:2px rgba(255,255,255,0.25);color:transparent;}
+.hero-desc{font-size:17px;line-height:1.7;color:rgba(232,240,255,0.68);margin-bottom:36px;max-width:500px;}
+.hero-btns{display:flex;gap:14px;align-items:center;}
+.btn-hero{padding:16px 36px;border-radius:12px;border:none;background:linear-gradient(135deg,#00d4ff,#0077cc);color:#fff;font-family:var(--FB);font-weight:700;font-size:16px;cursor:pointer;transition:all .25s;box-shadow:0 8px 30px rgba(0,212,255,.3);}
+.btn-hero:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(0,212,255,.45);}
+.btn-outline{padding:16px 28px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:var(--text);font-family:var(--FB);font-weight:600;font-size:16px;cursor:pointer;transition:all .2s;}
+.btn-outline:hover{background:rgba(255,255,255,.1);}
+.hero-floats{position:absolute;right:60px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:16px;z-index:2;}
+.float-card{background:rgba(17,21,33,.88);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:16px 20px;backdrop-filter:blur(20px);min-width:220px;animation:fl 4s ease-in-out infinite;}
+.float-card:nth-child(2){animation-delay:-1.5s;}.float-card:nth-child(3){animation-delay:-3s;}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.fc-lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px;}
+.fc-val{font-family:var(--FD);font-size:30px;color:var(--accent);line-height:1;}
+.fc-sub{font-size:12px;color:var(--accent2);margin-top:4px;}
+
+/* STATS BAR */
+.stats-bar{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:24px 60px;display:grid;grid-template-columns:repeat(4,1fr);}
+.sb{text-align:center;border-right:1px solid var(--border);}.sb:last-child{border-right:none;}
+.sb-v{font-family:var(--FD);font-size:44px;color:var(--accent);line-height:1;}
+.sb-l{font-size:13px;color:var(--muted);margin-top:4px;}
+
+/* SECTION */
+.section{padding:80px 60px;}
+.sec-hdr{text-align:center;margin-bottom:56px;}
+.sec-tag{display:inline-block;background:rgba(200,255,0,.08);border:1px solid rgba(200,255,0,.2);border-radius:20px;padding:5px 16px;font-size:11px;font-weight:700;color:var(--accent2);letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;}
+.sec-title{font-family:var(--FD);font-size:clamp(36px,5vw,60px);letter-spacing:2px;line-height:1;margin-bottom:14px;}
+.sec-title span{color:var(--accent);}
+.sec-desc{font-size:16px;color:var(--muted);max-width:500px;margin:0 auto;}
+
+/* PLANOS */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.plan{background:var(--surface);border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:all .3s;}
+.plan:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,.4);}
+.plan.feat{border-color:rgba(0,212,255,.3);box-shadow:0 0 40px rgba(0,212,255,.08);}
+.plan-stripe{height:4px;}
+.plan-body{padding:32px 28px;}
+.plan-icon{font-size:36px;margin-bottom:14px;}
+.plan-name{font-family:var(--FD);font-size:28px;letter-spacing:2px;}
+.plan-price{font-family:var(--FD);font-size:52px;line-height:1;margin:14px 0 4px;}
+.plan-price small{font-family:var(--FB);font-size:16px;color:var(--muted);}
+.plan-desc{font-size:13px;color:var(--muted);margin-bottom:22px;}
+.plan-features{font-size:14px;line-height:2.3;border-top:1px solid var(--border);padding-top:20px;}
+
+/* HORÁRIOS */
+.horar-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+.horar-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px 24px;display:flex;align-items:center;gap:20px;transition:all .2s;}
+.horar-card:hover{border-color:rgba(0,212,255,.2);background:rgba(0,212,255,.02);}
+.horar-time{font-family:var(--FD);font-size:32px;color:var(--accent);min-width:80px;}
+.hi-n{font-weight:700;font-size:16px;}
+.hi-p{font-size:13px;color:var(--muted);margin-top:2px;}
+.badge{padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;}
+.bb{background:rgba(0,212,255,.1);color:var(--accent);border:1px solid rgba(0,212,255,.2);}
+.bg{background:rgba(200,255,0,.1);color:var(--accent2);border:1px solid rgba(200,255,0,.2);}
+.bo{background:rgba(255,160,0,.1);color:#ffa000;border:1px solid rgba(255,160,0,.2);}
+.br{background:rgba(255,77,109,.1);color:var(--accent3);border:1px solid rgba(255,77,109,.2);}
+
+/* ESTRUTURA */
+.estr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.estr-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px 20px;text-align:center;}
+.estr-icon{font-size:40px;margin-bottom:12px;}
+.estr-val{font-family:var(--FD);font-size:28px;letter-spacing:1px;margin-bottom:6px;}
+.estr-lbl{font-size:13px;color:var(--muted);}
+
+/* CTA SECTION */
+.cta-sec{margin:0 60px 80px;background:linear-gradient(135deg,rgba(0,212,255,.1),rgba(200,255,0,.05));border:1px solid rgba(0,212,255,.15);border-radius:24px;padding:60px;text-align:center;position:relative;overflow:hidden;}
+.cta-sec::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(0,212,255,.06),transparent 70%);}
+.cta-sec h2{font-family:var(--FD);font-size:clamp(36px,5vw,56px);letter-spacing:2px;margin-bottom:16px;position:relative;z-index:1;}
+.cta-sec p{font-size:16px;color:var(--muted);margin-bottom:32px;position:relative;z-index:1;}
+.cta-btns{display:flex;gap:14px;justify-content:center;position:relative;z-index:1;}
+
+/* FOOTER */
+.lp-footer{background:var(--surface);border-top:1px solid var(--border);padding:36px 60px;display:flex;align-items:center;justify-content:space-between;}
+.lp-footer .copy{font-size:13px;color:var(--muted);}
+
+/* ====== LOGIN ====== */
+#screen-login{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;background:var(--bg);}
+#screen-login::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 30% 30%,rgba(0,212,255,.06),transparent),radial-gradient(ellipse 50% 40% at 80% 80%,rgba(200,255,0,.04),transparent);}
+#screen-login::after{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(0,212,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.03) 1px,transparent 1px);background-size:50px 50px;}
+.login-wrap{position:relative;z-index:1;width:100%;max-width:440px;padding:0 20px;}
+.login-box{background:var(--surface);border:1px solid rgba(0,212,255,.12);border-radius:24px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.6);}
+.login-top{background:linear-gradient(135deg,rgba(0,212,255,.1),rgba(0,0,0,0));padding:40px 40px 28px;border-bottom:1px solid var(--border);text-align:center;}
+.login-icon{width:56px;height:56px;background:linear-gradient(135deg,#00d4ff,#0077cc);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 16px;box-shadow:0 8px 24px rgba(0,212,255,.35);}
+.login-brand{font-family:var(--FD);font-size:30px;letter-spacing:3px;margin-bottom:4px;}
+.login-brand span{color:var(--accent);}
+.login-sub{font-size:13px;color:var(--muted);letter-spacing:1px;}
+.login-body{padding:32px 40px 36px;}
+.login-body h3{font-family:var(--FD);font-size:22px;letter-spacing:1px;margin-bottom:4px;}
+.login-intro{font-size:13px;color:var(--muted);margin-bottom:24px;}
+.field{margin-bottom:18px;}
+.field label{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:7px;font-weight:600;}
+.field input{width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:13px 16px;color:var(--text);font-size:15px;font-family:var(--FB);outline:none;transition:all .2s;}
+.field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,212,255,.1);}
+.field input::placeholder{color:var(--muted);}
+.login-err{background:rgba(255,77,109,.1);border:1px solid rgba(255,77,109,.25);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--accent3);margin-bottom:16px;display:none;}
+.login-btn{width:100%;padding:15px;background:linear-gradient(135deg,#00d4ff,#0077cc);border:none;border-radius:12px;color:#fff;font-family:var(--FB);font-weight:700;font-size:16px;cursor:pointer;transition:all .25s;box-shadow:0 6px 20px rgba(0,212,255,.3);}
+.login-btn:hover{transform:translateY(-1px);box-shadow:0 10px 28px rgba(0,212,255,.45);}
+.login-back{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:18px;font-size:13px;color:var(--muted);cursor:pointer;transition:color .2s;background:none;border:none;font-family:var(--FB);}
+.login-back:hover{color:var(--text);}
+.demo-box{margin-top:18px;padding:14px;background:rgba(200,255,0,.05);border:1px solid rgba(200,255,0,.15);border-radius:10px;font-size:12px;line-height:1.9;color:var(--muted);text-align:center;}
+.demo-box strong{color:var(--accent2);}
+
+/* ====== PORTAL ====== */
+.portal-nav{position:sticky;top:0;z-index:100;background:rgba(7,9,14,.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:64px;}
+.pb{display:flex;align-items:center;gap:10px;}
+.pb-icon{width:36px;height:36px;background:linear-gradient(135deg,#00d4ff,#0077cc);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px;}
+.pb-name{font-family:var(--FD);font-size:20px;letter-spacing:2px;}
+.pb-name span{color:var(--accent);}
+.p-tabs{display:flex;gap:4px;}
+.ptab{padding:8px 16px;border-radius:8px;font-size:14px;font-weight:500;color:var(--muted);cursor:pointer;border:none;background:none;font-family:var(--FB);transition:all .2s;}
+.ptab:hover{color:var(--text);background:var(--surface);}
+.ptab.active{color:var(--accent);background:rgba(0,212,255,.08);}
+.p-user{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:40px;padding:5px 14px 5px 5px;}
+.p-ava{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#00d4ff,#c8ff00);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#000;}
+.p-nm{font-size:13px;font-weight:600;}
+.lgout{background:none;border:none;color:var(--muted);cursor:pointer;font-size:16px;margin-left:4px;transition:color .2s;}
+.lgout:hover{color:var(--accent3);}
+.ppage{display:none;animation:fadeUp .3s ease;}.ppage.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.ctr{max-width:1080px;margin:0 auto;padding:36px 24px;}
+.phero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--surface),var(--bg2));border:1px solid var(--border);border-radius:20px;padding:36px 40px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;}
+.phero::before{content:'';position:absolute;right:-80px;top:-80px;width:300px;height:300px;background:radial-gradient(circle,rgba(0,212,255,.07),transparent 70%);}
+.ph-greet{font-size:13px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;}
+.ph-name{font-family:var(--FD);font-size:46px;letter-spacing:2px;line-height:1;margin-bottom:12px;}
+.ph-name span{color:var(--accent);}
+.plan-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(200,255,0,.1);border:1px solid rgba(200,255,0,.25);border-radius:20px;padding:6px 14px;font-size:13px;font-weight:600;color:var(--accent2);}
+.ph-stats{display:flex;gap:16px;}
+.ph-stat{text-align:center;background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:12px;padding:14px 22px;min-width:86px;}
+.ph-stat .v{font-family:var(--FD);font-size:30px;color:var(--accent);line-height:1;}
+.ph-stat .l{font-size:11px;color:var(--muted);margin-top:3px;text-transform:uppercase;letter-spacing:1px;}
+.pcard{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+.pcard-h{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.pcard-t{font-family:var(--FD);font-size:16px;letter-spacing:1px;text-transform:uppercase;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.g14{display:grid;grid-template-columns:1fr 340px;gap:18px;}
+table{width:100%;border-collapse:collapse;}
+th{padding:10px 18px;text-align:left;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:700;border-bottom:1px solid var(--border);}
+td{padding:13px 18px;font-size:13px;border-bottom:1px solid rgba(255,255,255,.04);}
+tr:last-child td{border-bottom:none;}tr:hover td{background:rgba(255,255,255,.015);}
+.pb-bar{height:7px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden;margin-top:6px;}
+.pb-fill{height:100%;border-radius:4px;}
+.pb-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;}
+.btn{padding:9px 20px;border-radius:9px;border:none;cursor:pointer;font-family:var(--FB);font-weight:600;font-size:13px;transition:all .2s;display:inline-flex;align-items:center;gap:7px;}
+.btn-p{background:linear-gradient(135deg,#00d4ff,#0077cc);color:#fff;box-shadow:0 4px 14px rgba(0,212,255,.25);}
+.btn-p:hover{transform:translateY(-1px);}
+.btn-g{background:var(--surface2);color:var(--text);border:1px solid var(--border);}
+.btn-g:hover{border-color:rgba(255,255,255,.15);}
+.w-tabs{display:flex;gap:8px;margin-bottom:18px;}
+.w-tab{padding:8px 18px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--muted);transition:all .2s;font-family:var(--FB);}
+.w-tab.active{background:rgba(0,212,255,.1);color:var(--accent);border-color:rgba(0,212,255,.3);}
+.wday{display:none;}.wday.active{display:block;}
+.wdh{background:linear-gradient(90deg,rgba(0,212,255,.07),transparent);padding:14px 22px;border-bottom:1px solid var(--border);}
+.wdt{font-family:var(--FD);font-size:22px;letter-spacing:2px;color:var(--accent);}
+.wds{font-size:12px;color:var(--muted);margin-top:2px;}
+.ex-row{display:grid;grid-template-columns:36px 1fr auto;gap:14px;align-items:center;padding:13px 22px;border-bottom:1px solid rgba(255,255,255,.04);transition:background .2s;}
+.ex-row:last-child{border-bottom:none;}.ex-row:hover{background:rgba(255,255,255,.02);}
+.ex-num{font-family:var(--FD);font-size:20px;color:var(--muted);}
+.ex-n{font-weight:600;font-size:14px;}.ex-m{font-size:11px;color:var(--muted);margin-top:2px;}
+.ex-s{text-align:right;font-family:var(--FD);font-size:18px;color:var(--accent2);}
+.ex-s small{display:block;font-family:var(--FB);font-size:11px;color:var(--muted);font-weight:400;}
+.chk{width:26px;height:26px;border-radius:50%;border:2px solid var(--border);background:none;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.chk.done{background:var(--accent2);border-color:var(--accent2);color:#000;}
+.evo-form{padding:20px 22px;}
+.mfields{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.mf label{display:block;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;font-weight:600;}
+.mf input{width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--text);font-size:13px;font-family:var(--FB);outline:none;transition:border-color .2s;}
+.mf input:focus{border-color:var(--accent);}
+.save-m{width:100%;margin-top:14px;padding:12px;background:linear-gradient(135deg,#00d4ff,#0077cc);border:none;border-radius:10px;color:#fff;font-weight:700;font-size:14px;font-family:var(--FB);cursor:pointer;transition:all .2s;}
+.save-m:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,212,255,.3);}
+.tl-item{display:flex;gap:14px;padding:12px 20px;border-bottom:1px solid rgba(255,255,255,.04);}
+.tl-item:last-child{border-bottom:none;}
+.tl-date{min-width:78px;font-size:11px;color:var(--muted);padding-top:3px;}
+.tl-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);margin-top:5px;flex-shrink:0;}
+.tl-pills{display:flex;flex-wrap:wrap;gap:6px;}
+.tl-pill{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:3px 9px;font-size:11px;}
+.tl-pill span{color:var(--accent2);font-weight:700;}
+.bars-row{display:flex;align-items:flex-end;gap:8px;height:100px;padding:14px 20px 10px;}
+.bc{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;}
+.bc .b{width:100%;border-radius:4px 4px 0 0;}
+.bc .bl{font-size:10px;color:var(--muted);}
+.bc .bv{font-size:11px;font-weight:600;}
+</style>
+</head>
+<body>
+
+<!-- ========== SCREEN: LANDING ========== -->
+<div id="screen-landing" class="screen active">
+  <nav class="lp-nav">
+    <div class="brand"><div class="brand-icon">💪</div><div class="brand-name"><span>Gm</span>Sports</div></div>
+    <div class="lp-links">
+      <button class="lp-link" onclick="document.getElementById('sec-planos').scrollIntoView({behavior:'smooth',block:'start'})">Planos</button>
+      <button class="lp-link" onclick="document.getElementById('sec-horarios').scrollIntoView({behavior:'smooth',block:'start'})">Horários</button>
+      <button class="lp-link" onclick="document.getElementById('sec-estrutura').scrollIntoView({behavior:'smooth',block:'start'})">Estrutura</button>
+    </div>
+    <button class="nav-cta" onclick="goTo('login')">🔐 Área do Aluno</button>
+  </nav>
+
+  <section class="lp-hero">
+    <div class="hero-bg"></div><div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-tag">✦ Academia em Osasco, SP</div>
+      <h1 class="hero-title"><div>SUPERE</div><div class="t2">SEUS</div><div class="t3">LIMITES</div></h1>
+      <p class="hero-desc">A GmSports é mais do que uma academia — é onde campeões são formados. Estrutura de alto nível, instrutores certificados e um ambiente que te desafia todos os dias.</p>
+      <div class="hero-btns">
+        <button class="btn-hero" onclick="document.getElementById('sec-planos').scrollIntoView({behavior:'smooth'})">Ver Planos →</button>
+        <button class="btn-outline" onclick="goTo('login')">🔐 Já sou aluno</button>
+      </div>
+    </div>
+    <div class="hero-floats">
+      <div class="float-card"><div class="fc-lbl">Membros Ativos</div><div class="fc-val">284</div><div class="fc-sub">↑ +12 novos este mês</div></div>
+      <div class="float-card"><div class="fc-lbl">Aulas por Semana</div><div class="fc-val">30+</div><div class="fc-sub">Diversas modalidades</div></div>
+      <div class="float-card"><div class="fc-lbl">Anos de Experiência</div><div class="fc-val">8</div><div class="fc-sub">Referência na região</div></div>
+    </div>
+  </section>
+
+  <div class="stats-bar">
+    <div class="sb"><div class="sb-v">284</div><div class="sb-l">Alunos Ativos</div></div>
+    <div class="sb"><div class="sb-v">8</div><div class="sb-l">Instrutores</div></div>
+    <div class="sb"><div class="sb-v">30+</div><div class="sb-l">Modalidades</div></div>
+    <div class="sb"><div class="sb-v" style="color:var(--accent2)">8</div><div class="sb-l">Anos no Mercado</div></div>
+  </div>
+
+  <section class="section" id="sec-planos">
+    <div class="sec-hdr"><div class="sec-tag">Investimento</div><h2 class="sec-title">Escolha seu <span>Plano</span></h2><p class="sec-desc">Do iniciante ao avançado, temos o plano perfeito para você.</p></div>
+    <div class="plans">
+      <div class="plan"><div class="plan-stripe" style="background:linear-gradient(90deg,#5a6a90,transparent)"></div><div class="plan-body"><div class="plan-icon">🏃</div><div class="plan-name">Básico</div><div class="plan-price">R$89<small>/mês</small></div><div class="plan-desc">Musculação + Cardio</div><div class="plan-features">✅ Musculação livre<br>✅ Área de cardio<br>✅ Vestiários<br><span style="color:var(--muted)">❌ Aulas em grupo<br>❌ Personal trainer</span></div></div></div>
+      <div class="plan feat"><div class="plan-stripe" style="background:linear-gradient(90deg,#00d4ff,#0077cc)"></div><div class="plan-body"><div style="font-size:10px;color:var(--accent);letter-spacing:2px;font-weight:700;margin-bottom:8px">⭐ MAIS POPULAR</div><div class="plan-icon">💪</div><div class="plan-name" style="color:var(--accent)">Premium</div><div class="plan-price" style="color:var(--accent)">R$149<small>/mês</small></div><div class="plan-desc">Acesso completo</div><div class="plan-features">✅ Musculação livre<br>✅ Área de cardio<br>✅ Vestiários + armários<br>✅ Aulas em grupo<br><span style="color:var(--muted)">❌ Personal trainer</span></div></div></div>
+      <div class="plan"><div class="plan-stripe" style="background:linear-gradient(90deg,#c8ff00,#7a9900)"></div><div class="plan-body"><div class="plan-icon">🏆</div><div class="plan-name" style="color:var(--accent2)">VIP</div><div class="plan-price" style="color:var(--accent2)">R$249<small>/mês</small></div><div class="plan-desc">Experiência completa</div><div class="plan-features">✅ Musculação livre<br>✅ Área de cardio<br>✅ Vestiários premium<br>✅ Todas as aulas<br>✅ Personal (4x/sem)</div></div></div>
+    </div>
+  </section>
+
+  <section class="section" id="sec-horarios" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div class="sec-hdr"><div class="sec-tag">Grade</div><h2 class="sec-title">Aulas <span>& Horários</span></h2><p class="sec-desc">Modalidades para todos os objetivos e horários flexíveis para a sua rotina.</p></div>
+    <div class="horar-grid">
+      <div class="horar-card"><div class="horar-time">07h</div><div><div class="hi-n">🏋️ Musculação</div><div class="hi-p">Todos os dias · Todos os profs</div></div><span class="badge bb" style="margin-left:auto">Livre</span></div>
+      <div class="horar-card"><div class="horar-time">09h</div><div><div class="hi-n">⚡ CrossFit</div><div class="hi-p">Seg, Qua, Sex · Prof. Diego</div></div><span class="badge bb" style="margin-left:auto">12 vagas</span></div>
+      <div class="horar-card"><div class="horar-time">10h</div><div><div class="hi-n">🚴 Spinning</div><div class="hi-p">Ter, Qui · Prof.ª Carla</div></div><span class="badge bg" style="margin-left:auto">20 vagas</span></div>
+      <div class="horar-card"><div class="horar-time">18h</div><div><div class="hi-n">🔥 Funcional</div><div class="hi-p">Seg a Sex · Prof. Lucas</div></div><span class="badge bo" style="margin-left:auto">15 vagas</span></div>
+      <div class="horar-card"><div class="horar-time">19h30</div><div><div class="hi-n">🧘 Yoga</div><div class="hi-p">Ter, Qui, Sáb · Prof.ª Ana</div></div><span class="badge bb" style="margin-left:auto">12 vagas</span></div>
+      <div class="horar-card"><div class="horar-time">06h30</div><div><div class="hi-n">🌅 Funcional Matinal</div><div class="hi-p">Seg a Sex · Prof. Lucas</div></div><span class="badge bg" style="margin-left:auto">15 vagas</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="sec-estrutura">
+    <div class="sec-hdr"><div class="sec-tag">Infraestrutura</div><h2 class="sec-title">Nossa <span>Estrutura</span></h2><p class="sec-desc">Mais de 800m² com equipamentos de última geração.</p></div>
+    <div class="estr-grid">
+      <div class="estr-card"><div class="estr-icon">🏗️</div><div class="estr-val">800m²</div><div class="estr-lbl">Área climatizada</div></div>
+      <div class="estr-card"><div class="estr-icon">⚙️</div><div class="estr-val">200+</div><div class="estr-lbl">Equipamentos modernos</div></div>
+      <div class="estr-card"><div class="estr-icon">🚿</div><div class="estr-val">4</div><div class="estr-lbl">Vestiários completos</div></div>
+      <div class="estr-card"><div class="estr-icon">🅿️</div><div class="estr-val">50</div><div class="estr-lbl">Vagas de estacionamento</div></div>
+    </div>
+  </section>
+
+  <div class="cta-sec">
+    <h2>COMECE <span style="color:var(--accent)">AGORA</span></h2>
+    <p>Primeira semana grátis para novos alunos. Venha fazer uma aula experimental sem compromisso.</p>
+    <div class="cta-btns">
+      <button class="btn-hero">📱 Falar no WhatsApp</button>
+      <button class="btn-outline" onclick="goTo('login')">🔐 Já sou aluno</button>
+    </div>
+  </div>
+
+  <footer class="lp-footer">
+    <div style="font-family:var(--FD);font-size:20px;letter-spacing:2px"><span style="color:var(--accent)">Gm</span>Sports Academia</div>
+    <div class="copy">Rua Exemplo, 123 — Osasco, SP &nbsp;·&nbsp; (11) 99999-0000</div>
+    <div class="copy">© 2026 GmSports. Todos os direitos reservados.</div>
+  </footer>
+</div>
+
+<!-- ========== SCREEN: LOGIN ========== -->
+<div id="screen-login" class="screen">
+  <div class="login-wrap">
+    <div class="login-box">
+      <div class="login-top">
+        <div class="login-icon">💪</div>
+        <div class="login-brand"><span>Gm</span>Sports</div>
+        <div class="login-sub">ÁREA DO ALUNO</div>
+      </div>
+      <div class="login-body">
+        <h3>Bem-vindo(a) de volta!</h3>
+        <p class="login-intro">Acesse seu portal para ver treinos, contrato e evolução.</p>
+        <div class="login-err" id="lerr">❌ Login ou senha incorretos. Tente novamente.</div>
+        <div class="field"><label>Login</label><input type="text" id="lu" placeholder="seu.login" autocomplete="username"></div>
+        <div class="field"><label>Senha</label><input type="password" id="lp" placeholder="••••••••" autocomplete="current-password"></div>
+        <button class="login-btn" onclick="doLogin()">Entrar →</button>
+        <div class="demo-box">Acesso de exemplo:<br><strong>Login:</strong> fernando.silva &nbsp;|&nbsp; <strong>Senha:</strong> fer@123456</div>
+        <button class="login-back" onclick="goTo('landing')">← Voltar para o site</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SCREEN: PORTAL ========== -->
+<div id="screen-portal" class="screen">
+  <nav class="portal-nav">
+    <div class="pb"><div class="pb-icon">💪</div><div class="pb-name"><span>Gm</span>Sports</div></div>
+    <div class="p-tabs">
+      <button class="ptab active" onclick="showPP('home',this)">🏠 Início</button>
+      <button class="ptab" onclick="showPP('contrato',this)">📄 Contrato</button>
+      <button class="ptab" onclick="showPP('treinos',this)">🏋️ Treinos</button>
+      <button class="ptab" onclick="showPP('evolucao',this)">📈 Evolução</button>
+    </div>
+    <div class="p-user">
+      <div class="p-ava" id="p-ava">F</div>
+      <span class="p-nm" id="p-nm">Fernando</span>
+      <button class="lgout" onclick="doLogout()" title="Sair">⏻</button>
+    </div>
+  </nav>
+
+  <!-- HOME -->
+  <div id="pp-home" class="ppage active">
+    <div class="ctr">
+      <div class="phero">
+        <div><div class="ph-greet">Bem-vindo de volta</div><div class="ph-name" id="ph-name">Fernando <span>Silva</span></div><div class="plan-pill">⭐ Plano Premium</div></div>
+        <div class="ph-stats">
+          <div class="ph-stat"><div class="v">47</div><div class="l">Treinos</div></div>
+          <div class="ph-stat"><div class="v">12</div><div class="l">Semanas</div></div>
+          <div class="ph-stat"><div class="v">-4kg</div><div class="l">Resultado</div></div>
+        </div>
+      </div>
+      <div class="g3" style="margin-bottom:28px">
+        <div class="pcard" style="cursor:pointer" onclick="showPP('treinos',document.querySelectorAll('.ptab')[2])"><div style="padding:22px"><div style="font-size:30px;margin-bottom:10px">🏋️</div><div style="font-family:var(--FD);font-size:19px;letter-spacing:1px;margin-bottom:4px">Treino de Hoje</div><div style="font-size:13px;color:var(--muted);margin-bottom:12px">Peito + Tríceps · 8 exercícios</div><span class="badge bb">Segunda-feira</span></div></div>
+        <div class="pcard" style="cursor:pointer" onclick="showPP('evolucao',document.querySelectorAll('.ptab')[3])"><div style="padding:22px"><div style="font-size:30px;margin-bottom:10px">📏</div><div style="font-family:var(--FD);font-size:19px;letter-spacing:1px;margin-bottom:4px">Registrar Medidas</div><div style="font-size:13px;color:var(--muted);margin-bottom:12px">Última: 10/03/2026</div><span class="badge bg">Atualizar agora</span></div></div>
+        <div class="pcard" style="cursor:pointer" onclick="showPP('contrato',document.querySelectorAll('.ptab')[1])"><div style="padding:22px"><div style="font-size:30px;margin-bottom:10px">📄</div><div style="font-family:var(--FD);font-size:19px;letter-spacing:1px;margin-bottom:4px">Meu Contrato</div><div style="font-size:13px;color:var(--muted);margin-bottom:12px">Vence em 03/04/2026</div><span class="badge bo">⚠️ Renovar em breve</span></div></div>
+      </div>
+      <div style="font-family:var(--FD);font-size:18px;letter-spacing:1.5px;color:var(--muted);margin-bottom:14px;display:flex;align-items:center;gap:10px">AULAS HOJE <span style="flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)"></span></div>
+      <div class="g3">
+        <div class="pcard" style="display:flex;gap:12px;align-items:center;padding:14px 18px"><div style="font-family:var(--FD);font-size:24px;color:var(--accent);min-width:52px">09:00</div><div><div style="font-weight:600;font-size:13px">CrossFit</div><div style="font-size:11px;color:var(--muted)">Prof. Diego · Sala 1</div><div style="font-size:11px;color:var(--accent2);margin-top:3px">4 vagas</div></div></div>
+        <div class="pcard" style="display:flex;gap:12px;align-items:center;padding:14px 18px"><div style="font-family:var(--FD);font-size:24px;color:var(--accent);min-width:52px">18:00</div><div><div style="font-weight:600;font-size:13px">Funcional</div><div style="font-size:11px;color:var(--muted)">Prof. Lucas · Área ext.</div><div style="font-size:11px;color:var(--accent2);margin-top:3px">3 vagas</div></div></div>
+        <div class="pcard" style="display:flex;gap:12px;align-items:center;padding:14px 18px"><div style="font-family:var(--FD);font-size:24px;color:var(--accent);min-width:52px">19:30</div><div><div style="font-weight:600;font-size:13px">Yoga</div><div style="font-size:11px;color:var(--muted)">Prof.ª Ana · Sala 3</div><div style="font-size:11px;color:var(--accent2);margin-top:3px">6 vagas</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTRATO -->
+  <div id="pp-contrato" class="ppage">
+    <div class="ctr">
+      <div style="font-family:var(--FD);font-size:30px;letter-spacing:2px;margin-bottom:24px">MEU <span style="color:var(--accent)">CONTRATO</span></div>
+      <div class="pcard" style="margin-bottom:18px">
+        <div class="pcard-h"><div class="pcard-t">Plano Premium — Mensal</div><span class="badge bo">⚠️ Vence em 9 dias</span></div>
+        <div style="padding:18px 20px"><div class="pb-row"><span>Vigência</span><span style="color:var(--muted)">28/02/2026 → 28/03/2026</span></div><div class="pb-bar"><div class="pb-fill" style="width:91%;background:linear-gradient(90deg,#00d4ff,#c8ff00)"></div></div></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)">
+          <div style="background:var(--surface);padding:14px 18px"><div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Valor</div><div style="font-weight:700;color:var(--accent)">R$ 149,00/mês</div></div>
+          <div style="background:var(--surface);padding:14px 18px"><div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Pagamento</div><div style="font-weight:600">PIX</div></div>
+          <div style="background:var(--surface);padding:14px 18px"><div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Membro desde</div><div style="font-weight:600">Jan 2025</div></div>
+        </div>
+      </div>
+      <div class="g2" style="margin-bottom:18px">
+        <div class="pcard"><div class="pcard-h"><div class="pcard-t">Benefícios</div></div><div style="padding:16px 18px;font-size:14px;line-height:2.3">✅ Musculação livre<br>✅ Cardio completo<br>✅ Vestiários + armário<br>✅ Aulas em grupo<br><span style="color:var(--muted)">❌ Personal (upgrade VIP)</span></div></div>
+        <div class="pcard"><div class="pcard-h"><div class="pcard-t">Histórico</div></div>
+          <div style="padding:6px 0">
+            <div style="display:flex;justify-content:space-between;padding:10px 18px;border-bottom:1px solid var(--border);font-size:13px"><span>Fev/2026</span><span style="color:var(--accent2);font-weight:700">R$149 ✅</span></div>
+            <div style="display:flex;justify-content:space-between;padding:10px 18px;border-bottom:1px solid var(--border);font-size:13px"><span>Jan/2026</span><span style="color:var(--accent2);font-weight:700">R$149 ✅</span></div>
+            <div style="display:flex;justify-content:space-between;padding:10px 18px;border-bottom:1px solid var(--border);font-size:13px"><span>Dez/2025</span><span style="color:var(--accent2);font-weight:700">R$149 ✅</span></div>
+            <div style="display:flex;justify-content:space-between;padding:10px 18px;font-size:13px"><span>Nov/2025</span><span style="color:var(--accent2);font-weight:700">R$149 ✅</span></div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px">
+        <button class="btn btn-p">🔄 Renovar Plano</button>
+        <button class="btn btn-g">⬆️ Upgrade para VIP</button>
+        <button class="btn btn-g">📥 Baixar PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TREINOS -->
+  <div id="pp-treinos" class="ppage">
+    <div class="ctr">
+      <div style="font-family:var(--FD);font-size:30px;letter-spacing:2px;margin-bottom:20px">PLANO DE <span style="color:var(--accent)">TREINO</span></div>
+      <div class="g2" style="margin-bottom:18px">
+        <div class="pcard" style="display:flex;align-items:center;gap:16px;padding:18px 22px"><div style="font-size:36px">🏋️</div><div><div style="font-family:var(--FD);font-size:20px;letter-spacing:1px">Treino A/B/C — Hipertrofia</div><div style="font-size:12px;color:var(--muted);margin-top:3px">Prof. Diego Martins · 10/03/2026</div></div></div>
+        <div class="pcard" style="text-align:center;padding:18px"><div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Treinos esta semana</div><div style="font-family:var(--FD);font-size:46px;color:var(--accent2);line-height:1">3/5</div><div style="font-size:11px;color:var(--muted)">meta semanal</div></div>
+      </div>
+      <div class="w-tabs">
+        <button class="w-tab active" onclick="showWday('a',this)">Segunda — A</button>
+        <button class="w-tab" onclick="showWday('b',this)">Terça — B</button>
+        <button class="w-tab" onclick="showWday('c',this)">Quinta — C</button>
+      </div>
+      <div class="pcard">
+        <div id="wday-a" class="wday active"></div>
+        <div id="wday-b" class="wday"></div>
+        <div id="wday-c" class="wday"></div>
+      </div>
+      <div class="pcard" style="margin-top:14px;padding:16px 20px"><div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">💬 Observações do Professor</div><div style="font-size:14px;line-height:1.8;font-style:italic">"Fernando, foco na conexão mente-músculo. Descanso 60-90s entre séries. Semana que vem aumentamos a carga no supino. Qualquer dúvida me chame! — Prof. Diego"</div></div>
+    </div>
+  </div>
+
+  <!-- EVOLUÇÃO -->
+  <div id="pp-evolucao" class="ppage">
+    <div class="ctr">
+      <div style="font-family:var(--FD);font-size:30px;letter-spacing:2px;margin-bottom:20px">MINHA <span style="color:var(--accent)">EVOLUÇÃO</span></div>
+      <div class="g14">
+        <div>
+          <div class="pcard" style="margin-bottom:16px">
+            <div class="pcard-h"><div class="pcard-t">Peso Corporal (kg)</div></div>
+            <div class="bars-row" id="wChart"></div>
+          </div>
+          <div class="pcard"><div class="pcard-h"><div class="pcard-t">Histórico de Medidas</div><span class="badge bb">5 registros</span></div><div id="tl"></div></div>
+        </div>
+        <div class="pcard">
+          <div class="pcard-h"><div class="pcard-t">📏 Adicionar Medidas</div></div>
+          <div class="evo-form">
+            <div class="mf" style="margin-bottom:14px"><label>Data</label><input type="date" id="m-date" value="2026-03-25"></div>
+            <div class="mfields">
+              <div class="mf"><label>Peso (kg)</label><input type="number" id="m-peso" placeholder="ex: 80"></div>
+              <div class="mf"><label>Altura (cm)</label><input type="number" id="m-altura" placeholder="ex: 178"></div>
+              <div class="mf"><label>Tórax (cm)</label><input type="number" id="m-torax" placeholder="ex: 102"></div>
+              <div class="mf"><label>Cintura (cm)</label><input type="number" id="m-cintura" placeholder="ex: 84"></div>
+              <div class="mf"><label>Quadril (cm)</label><input type="number" id="m-quadril" placeholder="ex: 98"></div>
+              <div class="mf"><label>Braço D (cm)</label><input type="number" id="m-braco" placeholder="ex: 36"></div>
+              <div class="mf"><label>Coxa D (cm)</label><input type="number" id="m-coxa" placeholder="ex: 56"></div>
+              <div class="mf"><label>% Gordura</label><input type="number" id="m-gordura" placeholder="ex: 18.5" step="0.1"></div>
+            </div>
+            <button class="save-m" onclick="saveMeasure()">💾 Salvar Medidas</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /screen-portal -->
+
+<script>
+// ---- CREDENTIALS ----
+const USERS={'fernando.silva':{pass:'fer@123456',name:'Fernando Silva',init:'FS',plan:'Premium'}};
+
+// ---- NAVIGATION ----
+function goTo(s){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById('screen-'+s).classList.add('active');window.scrollTo(0,0);}
+
+function doLogin(){
+  const u=document.getElementById('lu').value.trim();
+  const p=document.getElementById('lp').value;
+  const err=document.getElementById('lerr');
+  if(USERS[u]&&USERS[u].pass===p){
+    err.style.display='none';
+    const usr=USERS[u];
+    document.getElementById('p-ava').textContent=usr.init;
+    document.getElementById('p-nm').textContent=usr.name.split(' ')[0];
+    document.getElementById('ph-name').innerHTML=usr.name.split(' ')[0]+' <span style="color:var(--accent)">'+usr.name.split(' ').slice(1).join(' ')+'</span>';
+    goTo('portal');
+  } else { err.style.display='block'; }
+}
+function doLogout(){goTo('landing');document.getElementById('lu').value='';document.getElementById('lp').value='';}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.getElementById('screen-login').classList.contains('active'))doLogin();});
+
+function showPP(id,el){
+  document.querySelectorAll('.ppage').forEach(p=>p.classList.remove('active'));
+  document.getElementById('pp-'+id).classList.add('active');
+  document.querySelectorAll('.ptab').forEach(t=>t.classList.remove('active'));
+  if(el)el.classList.add('active');
+}
+
+// ---- WORKOUTS ----
+const wEx={
+  a:{t:'TREINO A — PEITO + TRÍCEPS',s:'Hipertrofia · 8 exercícios · ~50 min',ex:[
+    {n:'Supino Reto com Barra',m:'Peitoral Maior',s:'4x10',c:'60kg'},
+    {n:'Supino Inclinado (halteres)',m:'Peitoral Superior',s:'3x12',c:'24kg'},
+    {n:'Crossover no Cabo',m:'Peitoral Medial',s:'3x15',c:'peso 15'},
+    {n:'Fundos na Paralela',m:'Tríceps + Peitoral',s:'3x12',c:'corporal'},
+    {n:'Tríceps Corda (polia)',m:'Tríceps Lateral',s:'3x15',c:'peso 12'},
+    {n:'Tríceps Testa (barra W)',m:'Tríceps Longo',s:'3x12',c:'20kg'},
+    {n:'Fly Peck-Deck',m:'Peitoral Isolado',s:'3x15',c:'peso 8'},
+    {n:'Elevação Lateral',m:'Deltóide Lateral',s:'3x15',c:'10kg'},
+  ]},
+  b:{t:'TREINO B — COSTAS + BÍCEPS',s:'Hipertrofia · 7 exercícios · ~45 min',ex:[
+    {n:'Remada Curvada Barra',m:'Dorsais + Romboides',s:'4x10',c:'50kg'},
+    {n:'Puxada Frente (barra)',m:'Grande Dorsal',s:'3x12',c:'peso 50'},
+    {n:'Remada Unilateral',m:'Dorsal Unilateral',s:'3x12',c:'22kg'},
+    {n:'Rosca Direta (barra W)',m:'Bíceps',s:'4x10',c:'30kg'},
+    {n:'Rosca Alternada',m:'Bíceps Braquial',s:'3x12',c:'14kg'},
+    {n:'Rosca Concentrada',m:'Pico do Bíceps',s:'3x15',c:'12kg'},
+    {n:'Pullover com Halter',m:'Serrátil + Dorsal',s:'3x12',c:'18kg'},
+  ]},
+  c:{t:'TREINO C — PERNAS + OMBRO',s:'Força · 7 exercícios · ~55 min',ex:[
+    {n:'Agachamento Livre',m:'Quadríceps + Glúteos',s:'4x10',c:'70kg'},
+    {n:'Leg Press 45°',m:'Quadríceps',s:'4x12',c:'120kg'},
+    {n:'Cadeira Extensora',m:'Quadríceps Isolado',s:'3x15',c:'peso 40'},
+    {n:'Mesa Flexora',m:'Isquiotibiais',s:'3x12',c:'peso 30'},
+    {n:'Panturrilha em Pé',m:'Gastrocnêmio',s:'4x20',c:'peso 80'},
+    {n:'Desenvolvimento Militar',m:'Deltóide Anterior',s:'4x10',c:'40kg'},
+    {n:'Encolhimento Barra',m:'Trapézio',s:'3x15',c:'60kg'},
+  ]},
+};
+
+Object.entries(wEx).forEach(([k,meta])=>{
+  const el=document.getElementById('wday-'+k);
+  let h=`<div class="wdh"><div class="wdt">${meta.t}</div><div class="wds">${meta.s}</div></div>`;
+  meta.ex.forEach((e,i)=>{
+    h+=`<div class="ex-row"><div class="ex-num">0${i+1}</div><div><div class="ex-n">${e.n}</div><div class="ex-m">${e.m}</div></div><div style="display:flex;align-items:center;gap:10px"><div class="ex-s">${e.s}<small>${e.c}</small></div><button class="chk" onclick="this.classList.toggle('done');this.textContent=this.classList.contains('done')?'✓':''">○</button></div></div>`;
+  });
+  el.innerHTML=h;
+});
+
+function showWday(id,el){
+  document.querySelectorAll('.wday').forEach(d=>d.classList.remove('active'));
+  document.getElementById('wday-'+id).classList.add('active');
+  document.querySelectorAll('.w-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ---- WEIGHT CHART ----
+const wData=[{m:'Out',v:85},{m:'Nov',v:83.5},{m:'Dez',v:82},{m:'Jan',v:81},{m:'Fev',v:80.2},{m:'Mar',v:79.1}];
+const maxW=Math.max(...wData.map(d=>d.v)),minW=Math.min(...wData.map(d=>d.v));
+const wc=document.getElementById('wChart');
+wData.forEach((d,i)=>{
+  const pct=((d.v-(minW-1))/(maxW-minW+2))*100;
+  const l=i===wData.length-1;
+  wc.innerHTML+=`<div class="bc"><div class="bv" style="color:${l?'#c8ff00':'#00d4ff'}">${d.v}</div><div class="b" style="height:${pct}%;background:${l?'#c8ff00':'#00d4ff'};opacity:${l?1:0.55}"></div><div class="bl">${d.m}</div></div>`;
+});
+
+// ---- MEASURE HISTORY ----
+const initHist=[
+  {d:'10/03/2026',m:{Peso:'80.2kg',Cintura:'84cm',Tórax:'102cm','%Gord':'18.5%'}},
+  {d:'10/02/2026',m:{Peso:'81kg',Cintura:'86cm',Tórax:'101cm','%Gord':'19.2%'}},
+  {d:'10/01/2026',m:{Peso:'82kg',Cintura:'87cm',Tórax:'100cm','%Gord':'19.8%'}},
+  {d:'10/12/2025',m:{Peso:'83.5kg',Cintura:'89cm',Tórax:'99cm','%Gord':'21%'}},
+  {d:'10/11/2025',m:{Peso:'85kg',Cintura:'91cm',Tórax:'98cm','%Gord':'22.5%'}},
+];
+const tlEl=document.getElementById('tl');
+function addTl(d,m,pre=false){
+  const pills=Object.entries(m).map(([k,v])=>`<div class="tl-pill">${k}: <span>${v}</span></div>`).join('');
+  const h=`<div class="tl-item"><div class="tl-date">${d}</div><div class="tl-dot"></div><div class="tl-pills">${pills}</div></div>`;
+  if(pre)tlEl.insertAdjacentHTML('afterbegin',h);else tlEl.insertAdjacentHTML('beforeend',h);
+}
+initHist.forEach(h=>addTl(h.d,h.m));
+
+function saveMeasure(){
+  const ids=['m-peso','m-altura','m-torax','m-cintura','m-quadril','m-braco','m-coxa','m-gordura'];
+  const lbls=['Peso','Altura','Tórax','Cintura','Quadril','Braço','Coxa','%Gord'];
+  const units=['kg','cm','cm','cm','cm','cm','cm','%'];
+  let m={};let has=false;
+  ids.forEach((id,i)=>{const v=document.getElementById(id).value;if(v){m[lbls[i]]=v+units[i];has=true;}});
+  if(!has){alert('Preencha pelo menos um campo!');return;}
+  const d=document.getElementById('m-date').value.split('-').reverse().join('/');
+  addTl(d,m,true);
+  ids.forEach(id=>document.getElementById(id).value='');
+  alert('✅ Medidas salvas com sucesso!');
+}
+</script>
+</body>
+</html>

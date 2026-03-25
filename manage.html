@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GmSports — /manage</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060b12;--bg2:#0b1120;--surface:#0f1929;--surface2:#152035;--border:rgba(255,255,255,0.08);--accent:#00b4ff;--accent2:#c8ff00;--accent3:#ff6a00;--red:#ff4d6d;--purple:#a855f7;--text:#dce8ff;--muted:#5a7099;--FD:'Barlow Condensed',sans-serif;--FB:'Barlow',sans-serif;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:var(--FB);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 100% 60% at 50% -20%,rgba(0,180,255,.06),transparent 70%);pointer-events:none;z-index:0;}
+.screen{display:none;}.screen.active{display:block;}
+
+/* ====== LOGIN ====== */
+#screen-login{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;}
+#screen-login::after{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,180,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,180,255,.03) 1px,transparent 1px);background-size:44px 44px;z-index:-1;}
+.login-wrap{width:100%;max-width:420px;padding:0 20px;}
+.login-box{background:var(--surface);border:1px solid rgba(0,180,255,.12);border-radius:22px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.65);}
+.login-top{background:linear-gradient(135deg,rgba(0,180,255,.1),transparent);padding:36px 36px 28px;border-bottom:1px solid var(--border);text-align:center;}
+.l-icon{width:54px;height:54px;background:linear-gradient(135deg,#00b4ff,#0066cc);border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 14px;box-shadow:0 8px 24px rgba(0,180,255,.35);}
+.l-brand{font-family:var(--FD);font-size:28px;font-weight:900;letter-spacing:3px;}
+.l-brand span{color:var(--accent);}
+.l-sub{font-size:12px;color:var(--muted);letter-spacing:2px;margin-top:4px;}
+.login-body{padding:28px 36px 34px;}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px;}
+.role-btn{padding:14px;border-radius:10px;border:1px solid var(--border);background:var(--bg2);cursor:pointer;text-align:center;color:var(--muted);font-family:var(--FB);transition:all .2s;}
+.role-btn .ri{font-size:24px;margin-bottom:6px;}
+.role-btn .rl{font-size:13px;font-weight:700;display:block;}
+.role-btn.sel{background:rgba(0,180,255,.1);border-color:rgba(0,180,255,.4);color:var(--accent);box-shadow:0 0 20px rgba(0,180,255,.1);}
+.field{margin-bottom:16px;}
+.field label{display:block;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px;font-weight:700;}
+.field input{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:12px 16px;color:var(--text);font-size:14px;font-family:var(--FB);outline:none;transition:all .2s;}
+.field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,180,255,.1);}
+.field input::placeholder{color:var(--muted);}
+.login-err{background:rgba(255,77,109,.1);border:1px solid rgba(255,77,109,.25);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--red);margin-bottom:14px;display:none;}
+.login-btn{width:100%;padding:14px;background:linear-gradient(135deg,#00b4ff,#0066cc);border:none;border-radius:10px;color:#fff;font-family:var(--FB);font-weight:700;font-size:16px;cursor:pointer;transition:all .2s;box-shadow:0 6px 20px rgba(0,180,255,.3);}
+.login-btn:hover{transform:translateY(-1px);box-shadow:0 10px 28px rgba(0,180,255,.4);}
+.demo-box{margin-top:18px;padding:14px;background:rgba(200,255,0,.05);border:1px solid rgba(200,255,0,.12);border-radius:10px;font-size:12px;color:var(--muted);text-align:center;line-height:2;}
+.demo-box strong{color:var(--accent2);}
+
+/* ====== APP ====== */
+#screen-app{display:none;min-height:100vh;}
+#screen-app.active{display:flex;}
+
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:248px;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:100;}
+.sl{padding:20px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;}
+.sl-icon{width:40px;height:40px;background:linear-gradient(135deg,#00b4ff,#0066cc);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:19px;box-shadow:0 0 14px rgba(0,180,255,.3);flex-shrink:0;}
+.sl-brand{font-family:var(--FD);font-size:19px;font-weight:900;text-transform:uppercase;letter-spacing:1px;}
+.sl-brand span{color:var(--accent);}
+.sl-path{font-size:10px;color:var(--muted);letter-spacing:2px;}
+.role-pill{margin:10px 14px;padding:8px 14px;border-radius:8px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;display:flex;align-items:center;gap:8px;}
+.rp-g{background:rgba(0,180,255,.1);color:var(--accent);border:1px solid rgba(0,180,255,.2);}
+.rp-p{background:rgba(200,255,0,.1);color:var(--accent2);border:1px solid rgba(200,255,0,.2);}
+nav{flex:1;padding:6px 10px;overflow-y:auto;}
+.ns{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);padding:12px 10px 4px;font-weight:600;}
+.ni{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:8px;cursor:pointer;color:var(--muted);font-size:14px;font-weight:500;transition:all .2s;margin-bottom:2px;border:1px solid transparent;}
+.ni:hover{background:var(--surface2);color:var(--text);}
+.ni.active{background:rgba(0,180,255,.1);color:var(--accent);border-color:rgba(0,180,255,.2);}
+.ni .ic{font-size:15px;width:20px;text-align:center;}
+.sb-user{padding:12px 14px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+.su-ava{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:#000;flex-shrink:0;}
+.su-n{font-size:13px;font-weight:600;}
+.su-r{font-size:11px;color:var(--muted);}
+.lgout{margin-left:auto;background:none;border:none;color:var(--muted);cursor:pointer;font-size:16px;transition:color .2s;}
+.lgout:hover{color:var(--accent3);}
+
+.main{margin-left:248px;padding:26px 30px;position:relative;z-index:1;flex:1;}
+.page{display:none;animation:fadeUp .3s ease;}.page.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px;}
+.ph{font-family:var(--FD);font-size:30px;font-weight:900;text-transform:uppercase;letter-spacing:1px;}
+.ph span{color:var(--accent);}
+
+/* STAT CARDS */
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px;}
+.sg3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px;}
+.sc{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;position:relative;overflow:hidden;transition:transform .2s;}
+.sc:hover{transform:translateY(-2px);}
+.sc::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+.sc.c1::after{background:linear-gradient(90deg,#00b4ff,transparent);}
+.sc.c2::after{background:linear-gradient(90deg,#c8ff00,transparent);}
+.sc.c3::after{background:linear-gradient(90deg,#ff6a00,transparent);}
+.sc.c4::after{background:linear-gradient(90deg,#a855f7,transparent);}
+.sci{font-size:24px;margin-bottom:10px;}
+.scv{font-family:var(--FD);font-size:32px;font-weight:900;line-height:1;}
+.sc.c1 .scv{color:#00b4ff;}.sc.c2 .scv{color:#c8ff00;}.sc.c3 .scv{color:#ff6a00;}.sc.c4 .scv{color:#a855f7;}
+.scl{font-size:12px;color:var(--muted);margin-top:4px;}
+.scd{font-size:11px;margin-top:8px;}.up{color:#c8ff00;}.dn{color:var(--red);}
+
+/* CARD */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:13px;overflow:hidden;}
+.card-h{padding:15px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.card-t{font-family:var(--FD);font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:1px;}
+
+/* TABLE */
+table{width:100%;border-collapse:collapse;}
+th{padding:10px 18px;text-align:left;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:700;border-bottom:1px solid var(--border);}
+td{padding:12px 18px;font-size:13px;border-bottom:1px solid rgba(255,255,255,.04);}
+tr:last-child td{border-bottom:none;}tr:hover td{background:rgba(255,255,255,.015);}
+
+/* BADGE */
+.badge{padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;}
+.bg{background:rgba(200,255,0,.1);color:var(--accent2);border:1px solid rgba(200,255,0,.2);}
+.bb{background:rgba(0,180,255,.1);color:var(--accent);border:1px solid rgba(0,180,255,.2);}
+.bo{background:rgba(255,106,0,.1);color:var(--accent3);border:1px solid rgba(255,106,0,.2);}
+.br{background:rgba(255,77,109,.1);color:var(--red);border:1px solid rgba(255,77,109,.2);}
+.bv{background:rgba(168,85,247,.1);color:var(--purple);border:1px solid rgba(168,85,247,.2);}
+
+/* BTN */
+.btn{padding:8px 18px;border-radius:8px;border:none;cursor:pointer;font-family:var(--FB);font-weight:600;font-size:13px;transition:all .2s;display:inline-flex;align-items:center;gap:6px;}
+.bp{background:linear-gradient(135deg,#00b4ff,#0066cc);color:#fff;box-shadow:0 4px 12px rgba(0,180,255,.25);}
+.bp:hover{transform:translateY(-1px);}
+.bg2-btn{background:var(--surface2);color:var(--text);border:1px solid var(--border);}
+.bg2-btn:hover{border-color:rgba(255,255,255,.15);}
+.bsm{padding:5px 12px;font-size:12px;}
+.bgreen{background:rgba(200,255,0,.15);color:var(--accent2);border:1px solid rgba(200,255,0,.25);}
+.bgreen:hover{background:rgba(200,255,0,.25);}
+
+/* MEMBER CELL */
+.mc{display:flex;align-items:center;gap:10px;}
+.ava{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#000;flex-shrink:0;}
+.mc-n{font-weight:600;font-size:13px;}
+.mc-s{font-size:11px;color:var(--muted);}
+
+/* PROGRESS */
+.pb{height:6px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden;margin-top:6px;}
+.pf{height:100%;border-radius:3px;}
+.pr{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;}
+
+/* GRID */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+
+/* CHARTS */
+.rev-bars{display:flex;align-items:flex-end;gap:10px;height:110px;padding:14px 20px 10px;}
+.rc{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;}
+.rc .rb{width:100%;border-radius:4px 4px 0 0;}
+.rc .rl{font-size:10px;color:var(--muted);}
+.rc .rv{font-size:11px;font-weight:700;}
+
+/* PROFESSOR — student cards */
+.stud-card{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;cursor:pointer;transition:all .2s;}
+.stud-card:hover{border-color:rgba(0,180,255,.3);background:rgba(0,180,255,.02);}
+
+/* TREINO BUILDER */
+.ex-build{background:var(--surface2);border:1px solid var(--border);border-radius:11px;padding:14px;margin-top:12px;}
+.ex-row-build{display:grid;grid-template-columns:1fr 72px 72px 72px auto;gap:8px;align-items:center;margin-bottom:8px;}
+.ex-row-build input,.ex-row-build select{background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:8px 10px;color:var(--text);font-size:12px;font-family:var(--FB);outline:none;}
+.ex-row-build input:focus{border-color:var(--accent);}
+.del-btn{background:none;border:none;color:var(--muted);cursor:pointer;font-size:16px;padding:4px;transition:color .2s;}
+.del-btn:hover{color:var(--red);}
+.add-ex-btn{width:100%;margin-top:8px;background:none;border:1px dashed var(--border);border-radius:8px;color:var(--muted);cursor:pointer;font-family:var(--FB);font-size:13px;padding:8px;transition:all .2s;}
+.add-ex-btn:hover{border-color:rgba(0,180,255,.35);color:var(--accent);}
+
+/* EVOLUÇÃO ALUNOS */
+.evo-row{display:flex;gap:14px;padding:12px 18px;border-bottom:1px solid rgba(255,255,255,.04);}
+.evo-row:last-child{border-bottom:none;}
+.evo-date{min-width:76px;font-size:11px;color:var(--muted);padding-top:2px;}
+.evo-pills{display:flex;flex-wrap:wrap;gap:6px;}
+.ep{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:3px 8px;font-size:11px;}
+.ep b{color:var(--accent2);}
+
+/* MODAL */
+.modal-ov{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);z-index:1000;display:none;align-items:center;justify-content:center;}
+.modal-ov.open{display:flex;}
+.modal{background:var(--bg2);border:1px solid var(--border);border-radius:15px;width:540px;max-width:95vw;overflow:hidden;animation:slideUp .3s ease;}
+@keyframes slideUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+.mh{padding:18px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.mt{font-family:var(--FD);font-size:19px;font-weight:800;text-transform:uppercase;letter-spacing:1px;}
+.mx{background:none;border:none;color:var(--muted);cursor:pointer;font-size:18px;transition:color .2s;}
+.mx:hover{color:var(--text);}
+.mb{padding:22px;}
+.mf{padding:14px 22px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px;}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.mfield{margin-bottom:14px;}
+.mfield label{display:block;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;font-weight:700;}
+.mfield input,.mfield select,.mfield textarea{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 13px;color:var(--text);font-size:13px;font-family:var(--FB);outline:none;transition:border-color .2s;}
+.mfield input:focus,.mfield select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,180,255,.08);}
+.mfield textarea{resize:vertical;min-height:80px;}
+.mfield select option{background:var(--bg2);}
+</style>
+</head>
+<body>
+
+<!-- ======== SCREEN: LOGIN ======== -->
+<div id="screen-login" class="screen active">
+  <div class="login-wrap">
+    <div class="login-box">
+      <div class="login-top">
+        <div class="l-icon">💪</div>
+        <div class="l-brand"><span>Gm</span>Sports</div>
+        <div class="l-sub">ÁREA DE GESTÃO · /manage</div>
+      </div>
+      <div class="login-body">
+        <div class="role-grid">
+          <div class="role-btn sel" id="rb-gestor" onclick="selectRole('gestor')"><div class="ri">👔</div><span class="rl">Gestor</span></div>
+          <div class="role-btn" id="rb-professor" onclick="selectRole('professor')"><div class="ri">🎯</div><span class="rl">Professor</span></div>
+        </div>
+        <div class="login-err" id="l-err">❌ Login ou senha incorretos.</div>
+        <div class="field"><label>Login</label><input type="text" id="l-user" placeholder="seu login" value="manage"></div>
+        <div class="field"><label>Senha</label><input type="password" id="l-pass" placeholder="••••••••" value="man@123456"></div>
+        <button class="login-btn" onclick="doLogin()">Entrar no Sistema →</button>
+        <div class="demo-box">
+          <strong>Gestor:</strong> manage / man@123456<br>
+          <strong>Professor:</strong> professor / pro@123456
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== SCREEN: APP ======== -->
+<div id="screen-app" class="screen">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sl">
+      <div class="sl-icon">💪</div>
+      <div><div class="sl-brand"><span>Gm</span>Sports</div><div class="sl-path">/manage</div></div>
+    </div>
+    <div class="role-pill rp-g" id="role-pill">👔 Gestor Geral</div>
+    <nav>
+      <!-- GESTOR NAV -->
+      <div class="ns g-only">Gestão</div>
+      <div class="ni active g-only" onclick="showPage('dashboard',this)"><span class="ic">📊</span> Dashboard</div>
+      <div class="ni g-only" onclick="showPage('financeiro',this)"><span class="ic">💰</span> Financeiro</div>
+      <div class="ni g-only" onclick="showPage('membros',this)"><span class="ic">👥</span> Membros</div>
+      <div class="ni g-only" onclick="showPage('planos',this)"><span class="ic">📋</span> Planos</div>
+      <!-- PROFESSOR NAV -->
+      <div class="ns p-only" style="display:none">Professor</div>
+      <div class="ni p-only" style="display:none" onclick="showPage('alunos',this)"><span class="ic">👥</span> Meus Alunos</div>
+      <div class="ni p-only" style="display:none" onclick="showPage('treinos',this)"><span class="ic">📝</span> Passar Treino</div>
+      <div class="ni p-only" style="display:none" onclick="showPage('evolucao',this)"><span class="ic">📈</span> Evolução Alunos</div>
+      <!-- SHARED -->
+      <div class="ns">Academia</div>
+      <div class="ni" onclick="showPage('aulas',this)"><span class="ic">🏋️</span> Aulas & Turmas</div>
+      <div class="ni g-only" onclick="showPage('instrutores',this)"><span class="ic">🎯</span> Instrutores</div>
+    </nav>
+    <div class="sb-user">
+      <div class="su-ava" id="su-ava" style="background:linear-gradient(135deg,#00b4ff,#c8ff00)">A</div>
+      <div><div class="su-n" id="su-n">Admin</div><div class="su-r" id="su-r">Gestor Geral</div></div>
+      <button class="lgout" onclick="doLogout()" title="Sair">⏻</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- ===== DASHBOARD ===== -->
+    <div id="page-dashboard" class="page active">
+      <div class="topbar"><div class="ph">Dashboard <span>Gestor</span></div><button class="btn bp" onclick="openModal('m-membro')">+ Novo Membro</button></div>
+      <div class="sg">
+        <div class="sc c1"><div class="sci">👥</div><div class="scv">284</div><div class="scl">Membros Ativos</div><div class="scd up">↑ +12 este mês</div></div>
+        <div class="sc c2"><div class="sci">💰</div><div class="scv">R$34,8k</div><div class="scl">Receita Mensal</div><div class="scd up">↑ +8,4%</div></div>
+        <div class="sc c3"><div class="sci">⏰</div><div class="scv">47</div><div class="scl">Check-ins Hoje</div><div class="scd up">Pico às 18h</div></div>
+        <div class="sc c4"><div class="sci">⚠️</div><div class="scv">18</div><div class="scl">Vencendo em 7 dias</div><div class="scd dn">↓ atenção</div></div>
+      </div>
+      <div class="g2">
+        <div class="card">
+          <div class="card-h"><div class="card-t">Receita — 6 meses</div></div>
+          <div class="rev-bars" id="revChart"></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><div class="card-t">Membros por Plano</div></div>
+          <div style="padding:18px 20px">
+            <div style="margin-bottom:14px"><div class="pr"><span>Básico</span><span style="color:var(--muted)">148 (52%)</span></div><div class="pb"><div class="pf" style="width:52%;background:#00b4ff"></div></div></div>
+            <div style="margin-bottom:14px"><div class="pr"><span>Premium</span><span style="color:var(--muted)">102 (36%)</span></div><div class="pb"><div class="pf" style="width:36%;background:#c8ff00"></div></div></div>
+            <div><div class="pr"><span>VIP</span><span style="color:var(--muted)">34 (12%)</span></div><div class="pb"><div class="pf" style="width:12%;background:#a855f7"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== FINANCEIRO ===== -->
+    <div id="page-financeiro" class="page">
+      <div class="topbar"><div class="ph">Controle <span>Financeiro</span></div><div style="display:flex;gap:8px"><button class="btn bg2-btn">📥 Exportar</button><button class="btn bp" onclick="openModal('m-pagamento')">+ Registrar</button></div></div>
+      <div class="sg">
+        <div class="sc c2"><div class="sci">✅</div><div class="scv">R$28,4k</div><div class="scl">Recebido este mês</div></div>
+        <div class="sc c3"><div class="sci">⏳</div><div class="scv">R$6,4k</div><div class="scl">A receber</div></div>
+        <div class="sc c1"><div class="sci">📈</div><div class="scv">R$34,8k</div><div class="scl">Receita prevista</div></div>
+        <div class="sc c4"><div class="sci">❌</div><div class="scv">R$3,2k</div><div class="scl">Inadimplência</div></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><div class="card-t">Lançamentos Recentes</div></div>
+        <table>
+          <thead><tr><th>Membro</th><th>Plano</th><th>Valor</th><th>Método</th><th>Data</th><th>Status</th><th>Ação</th></tr></thead>
+          <tbody>
+            <tr><td><div class="mc"><div class="ava" style="background:linear-gradient(135deg,#00b4ff,#c8ff00)">MO</div><div class="mc-n">Maria Oliveira</div></div></td><td>Premium Mensal</td><td style="color:#c8ff00;font-weight:700">R$149,00</td><td>PIX</td><td>24/03</td><td><span class="badge bg">Pago</span></td><td><button class="btn bg2-btn bsm">Ver</button></td></tr>
+            <tr><td><div class="mc"><div class="ava" style="background:linear-gradient(135deg,#a855f7,#00b4ff)">JF</div><div class="mc-n">João Ferreira</div></div></td><td>VIP Anual</td><td style="color:#c8ff00;font-weight:700">R$2.330,00</td><td>Cartão</td><td>23/03</td><td><span class="badge bg">Pago</span></td><td><button class="btn bg2-btn bsm">Ver</button></td></tr>
+            <tr><td><div class="mc"><div class="ava" style="background:linear-gradient(135deg,#c8ff00,#00b4ff)">FS</div><div class="mc-n">Fernando Silva</div></div></td><td>Premium Mensal</td><td style="color:#c8ff00;font-weight:700">R$149,00</td><td>Boleto</td><td>22/03</td><td><span class="badge bg">Pago</span></td><td><button class="btn bg2-btn bsm">Ver</button></td></tr>
+            <tr><td><div class="mc"><div class="ava" style="background:linear-gradient(135deg,#ff6a00,#a855f7)">AS</div><div class="mc-n">Ana Santos</div></div></td><td>Básico Mensal</td><td style="color:#ff6a00;font-weight:700">R$89,00</td><td>—</td><td>01/04</td><td><span class="badge bo">Pendente</span></td><td><button class="btn bp bsm">Cobrar</button></td></tr>
+            <tr><td><div class="mc"><div class="ava" style="background:linear-gradient(135deg,#ff4d6d,#ff6a00)">RL</div><div class="mc-n">Roberto Lima</div></div></td><td>Premium Mensal</td><td style="color:#ff4d6d;font-weight:700">R$149,00</td><td>—</td><td>20/02</td><td><span class="badge br">Vencido</span></td><td><button class="btn bp bsm">Cobrar</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ===== MEMBROS ===== -->
+    <div id="page-membros" class="page">
+      <div class="topbar"><div class="ph">Gestão de <span>Membros</span></div><button class="btn bp" onclick="openModal('m-membro')">+ Novo Membro</button></div>
+      <div class="card">
+        <div class="card-h"><div class="card-t">Todos os Membros (284)</div><input style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:7px 12px;color:var(--text);font-size:13px;outline:none;font-family:var(--FB)" placeholder="🔍 Buscar..."></div>
+        <table>
+          <thead><tr><th>Membro</th><th>CPF</th><th>Plano</th><th>Período</th><th>Vencimento</th><th>Status</th><th>Ações</th></tr></thead>
+          <tbody>
+            <tr><td><div class="mc"><div class="ava" style="background:linear-gradient(135deg,#00b4ff,#c8ff00)">FS</div><div><div class="mc-n">Fernando Silva</div><div class="mc-s">(11) 99999-1111</div></div></div></td><td>123.456.789-00</td><td>Premium</td><td>Mensal</td><td>03/04/2026</td><td><span class="badge bo">Vencendo</span></td><td><button class="btn bg2-btn bsm">✏️ Editar</button></td></tr>
+            <tr><td><div class="mc"><div class="ava" style="background:linear-gradient(135deg,#ff6a00,#a855f7)">MO</div><div><div class="mc-n">Maria Oliveira</div><div class="mc-s">(11) 99999-2222</div></div></div></td><td>234.567.890-11</td><td>Básico</td><td>Trimestral</td><td>15/06/2026</td><td><span class="badge bg">Ativo</span></td><td><button class="btn bg2-btn bsm">✏️ Editar</button></td></tr>
+            <tr><td><div class="mc"><div class="ava" style="background:linear-gradient(135deg,#a855f7,#00b4ff)">JF</div><div><div class="mc-n">João Ferreira</div><div class="mc-s">(11) 99999-3333</div></div></div></td><td>345.678.901-22</td><td>VIP</td><td>Anual</td><td>01/01/2027</td><td><span class="badge bg">Ativo</span></td><td><button class="btn bg2-btn bsm">✏️ Editar</button></td></tr>
+            <tr><td><div class="mc"><div class="ava" style="background:linear-gradient(135deg,#c8ff00,#00b4ff)">FC</div><div><div class="mc-n">Fernanda Costa</div><div class="mc-s">(11) 99999-4444</div></div></div></td><td>456.789.012-33</td><td>VIP</td><td>Semestral</td><td>10/09/2026</td><td><span class="badge bg">Ativo</span></td><td><button class="btn bg2-btn bsm">✏️ Editar</button></td></tr>
+            <tr><td><div class="mc"><div class="ava" style="background:linear-gradient(135deg,#ff4d6d,#ff6a00)">RL</div><div><div class="mc-n">Roberto Lima</div><div class="mc-s">(11) 99999-5555</div></div></div></td><td>567.890.123-44</td><td>Premium</td><td>Mensal</td><td>20/02/2026</td><td><span class="badge br">Vencido</span></td><td><button class="btn bp bsm">Renovar</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ===== PLANOS ===== -->
+    <div id="page-planos" class="page">
+      <div class="topbar"><div class="ph">Planos <span>& Valores</span></div><button class="btn bp">+ Novo Plano</button></div>
+      <div class="g3">
+        <div class="card"><div style="height:3px;background:linear-gradient(90deg,#5a7099,transparent)"></div><div style="padding:24px;text-align:center"><div style="font-size:28px;margin-bottom:12px">🏃</div><div style="font-family:var(--FD);font-size:22px;font-weight:900;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Básico</div><div style="font-family:var(--FD);font-size:40px;font-weight:900;margin:12px 0 4px">R$89<span style="font-size:16px;color:var(--muted)">/mês</span></div><div style="font-size:13px;color:var(--muted);margin-bottom:18px">148 membros</div><button class="btn bg2-btn" style="width:100%;justify-content:center">✏️ Editar</button></div></div>
+        <div class="card" style="border-color:rgba(0,180,255,.25)"><div style="height:3px;background:linear-gradient(90deg,#00b4ff,transparent)"></div><div style="padding:24px;text-align:center"><div style="font-size:28px;margin-bottom:12px">💪</div><div style="font-family:var(--FD);font-size:22px;font-weight:900;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;color:var(--accent)">Premium</div><div style="font-family:var(--FD);font-size:40px;font-weight:900;color:var(--accent);margin:12px 0 4px">R$149<span style="font-size:16px;color:var(--muted)">/mês</span></div><div style="font-size:13px;color:var(--muted);margin-bottom:18px">102 membros · ⭐ Popular</div><button class="btn bg2-btn" style="width:100%;justify-content:center">✏️ Editar</button></div></div>
+        <div class="card" style="border-color:rgba(200,255,0,.2)"><div style="height:3px;background:linear-gradient(90deg,#c8ff00,transparent)"></div><div style="padding:24px;text-align:center"><div style="font-size:28px;margin-bottom:12px">🏆</div><div style="font-family:var(--FD);font-size:22px;font-weight:900;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;color:var(--accent2)">VIP</div><div style="font-family:var(--FD);font-size:40px;font-weight:900;color:var(--accent2);margin:12px 0 4px">R$249<span style="font-size:16px;color:var(--muted)">/mês</span></div><div style="font-size:13px;color:var(--muted);margin-bottom:18px">34 membros</div><button class="btn bg2-btn" style="width:100%;justify-content:center">✏️ Editar</button></div></div>
+      </div>
+    </div>
+
+    <!-- ===== MEUS ALUNOS (Prof) ===== -->
+    <div id="page-alunos" class="page">
+      <div class="topbar"><div class="ph">Meus <span>Alunos</span></div></div>
+      <div class="sg3">
+        <div class="sc c1"><div class="sci">👥</div><div class="scv">32</div><div class="scl">Total de Alunos</div></div>
+        <div class="sc c2"><div class="sci">📝</div><div class="scv">28</div><div class="scl">Com treino ativo</div></div>
+        <div class="sc c3"><div class="sci">⚠️</div><div class="scv">4</div><div class="scl">Sem treino</div></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><div class="card-t">Lista de Alunos</div></div>
+        <table>
+          <thead><tr><th>Aluno</th><th>Plano</th><th>Treino Atual</th><th>Último Check-in</th><th>Status</th><th>Ações</th></tr></thead>
+          <tbody>
+            <tr><td><div class="mc"><div class="ava" style="background:linear-gradient(135deg,#00b4ff,#c8ff00)">FS</div><div><div class="mc-n">Fernando Silva</div><div class="mc-s">Premium</div></div></div></td><td>Premium</td><td>A/B/C — Hipertrofia</td><td>Hoje, 18h</td><td><span class="badge bg">Em dia ✓</span></td><td><div style="display:flex;gap:6px"><button class="btn bg2-btn bsm" onclick="showPage('treinos',null)">📝 Treino</button><button class="btn bgreen bsm" onclick="showPage('evolucao',null)">📈 Evolução</button></div></td></tr>
+            <tr><td><div class="mc"><div class="ava" style="background:linear-gradient(135deg,#a855f7,#ff6a00)">MO</div><div><div class="mc-n">Maria Oliveira</div><div class="mc-s">Básico</div></div></div></td><td>Básico</td><td>A/B — Definição</td><td>Ontem</td><td><span class="badge bg">Em dia ✓</span></td><td><div style="display:flex;gap:6px"><button class="btn bg2-btn bsm">📝 Treino</button><button class="btn bgreen bsm">📈 Evolução</button></div></td></tr>
+            <tr><td><div class="mc"><div class="ava" style="background:linear-gradient(135deg,#c8ff00,#00b4ff)">FC</div><div><div class="mc-n">Fernanda Costa</div><div class="mc-s">VIP</div></div></div></td><td>VIP</td><td>A/B/C/D — Avançado</td><td>Hoje, 10h</td><td><span class="badge bg">Em dia ✓</span></td><td><div style="display:flex;gap:6px"><button class="btn bg2-btn bsm">📝 Treino</button><button class="btn bgreen bsm">📈 Evolução</button></div></td></tr>
+            <tr><td><div class="mc"><div class="ava" style="background:linear-gradient(135deg,#ff4d6d,#a855f7)">MP</div><div><div class="mc-n">Marcos Pereira</div><div class="mc-s">Básico</div></div></div></td><td>Básico</td><td>—</td><td>3 dias atrás</td><td><span class="badge bo">Sem treino</span></td><td><button class="btn bp bsm" onclick="showPage('treinos',null)">+ Criar Treino</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ===== PASSAR TREINO (Prof) ===== -->
+    <div id="page-treinos" class="page">
+      <div class="topbar"><div class="ph">Criar / Editar <span>Treino</span></div></div>
+      <div style="display:grid;grid-template-columns:300px 1fr;gap:18px">
+        <div>
+          <div class="card">
+            <div class="card-h"><div class="card-t">Selecionar Aluno</div></div>
+            <div style="padding:10px">
+              <div class="stud-card" style="border-color:rgba(0,180,255,.3)"><div class="mc"><div class="ava" style="background:linear-gradient(135deg,#00b4ff,#c8ff00)">FS</div><div><div class="mc-n">Fernando Silva</div><div class="mc-s">A/B/C Hipertrofia</div></div></div><span class="badge bb">Selecionado</span></div>
+              <div class="stud-card"><div class="mc"><div class="ava" style="background:linear-gradient(135deg,#a855f7,#ff6a00)">MO</div><div><div class="mc-n">Maria Oliveira</div><div class="mc-s">A/B Definição</div></div></div></div>
+              <div class="stud-card"><div class="mc"><div class="ava" style="background:linear-gradient(135deg,#ff4d6d,#a855f7)">MP</div><div><div class="mc-n">Marcos Pereira</div><div class="mc-s">Sem treino</div></div></div><span class="badge bo">Novo</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><div class="card-t">Treino — Fernando Silva</div><div style="display:flex;gap:8px"><button class="btn bg2-btn bsm" onclick="addExercise()">+ Exercício</button><button class="btn bp bsm">💾 Salvar & Enviar</button></div></div>
+          <div style="padding:18px">
+            <div style="display:flex;gap:8px;margin-bottom:14px">
+              <button class="btn bp bsm">Treino A</button>
+              <button class="btn bg2-btn bsm">Treino B</button>
+              <button class="btn bg2-btn bsm">Treino C</button>
+            </div>
+            <div class="g2" style="margin-bottom:14px">
+              <div class="mfield"><label>Nome do Dia</label><input type="text" value="Treino A — Peito + Tríceps"></div>
+              <div class="mfield"><label>Foco / Duração</label><input type="text" value="Hipertrofia · ~50 min"></div>
+            </div>
+            <div class="ex-build">
+              <div style="display:grid;grid-template-columns:1fr 72px 72px 72px auto;gap:8px;margin-bottom:10px">
+                <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;padding:0 10px">Exercício</div>
+                <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;text-align:center">Séries</div>
+                <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;text-align:center">Reps</div>
+                <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;text-align:center">Carga</div>
+                <div></div>
+              </div>
+              <div id="ex-container"></div>
+              <button class="add-ex-btn" onclick="addExercise()">+ Adicionar Exercício</button>
+            </div>
+            <div class="mfield" style="margin-top:14px"><label>Observações para o Aluno</label><textarea>Foco na conexão mente-músculo. Descanso 60-90s entre séries. Semana que vem aumentamos a carga no supino.</textarea></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== EVOLUÇÃO ALUNOS (Prof) ===== -->
+    <div id="page-evolucao" class="page">
+      <div class="topbar"><div class="ph">Evolução dos <span>Alunos</span></div></div>
+      <div style="display:grid;grid-template-columns:280px 1fr;gap:18px">
+        <div class="card">
+          <div class="card-h"><div class="card-t">Selecionar Aluno</div></div>
+          <div style="padding:10px">
+            <div class="stud-card" style="border-color:rgba(0,180,255,.3)" onclick="loadEvo('Fernando Silva','FS','linear-gradient(135deg,#00b4ff,#c8ff00)')"><div class="mc"><div class="ava" style="background:linear-gradient(135deg,#00b4ff,#c8ff00)">FS</div><div><div class="mc-n">Fernando Silva</div><div class="mc-s">5 medições</div></div></div></div>
+            <div class="stud-card" onclick="loadEvo('Maria Oliveira','MO','linear-gradient(135deg,#a855f7,#ff6a00)')"><div class="mc"><div class="ava" style="background:linear-gradient(135deg,#a855f7,#ff6a00)">MO</div><div><div class="mc-n">Maria Oliveira</div><div class="mc-s">3 medições</div></div></div></div>
+            <div class="stud-card" onclick="loadEvo('Fernanda Costa','FC','linear-gradient(135deg,#c8ff00,#00b4ff)')"><div class="mc"><div class="ava" style="background:linear-gradient(135deg,#c8ff00,#00b4ff)">FC</div><div><div class="mc-n">Fernanda Costa</div><div class="mc-s">4 medições</div></div></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><div style="display:flex;align-items:center;gap:12px"><div class="ava" id="evo-ava" style="background:linear-gradient(135deg,#00b4ff,#c8ff00);width:34px;height:34px;font-size:13px">FS</div><div class="card-t" id="evo-title">Fernando Silva — Evolução</div></div><span class="badge bg">-5,9kg em 5 meses</span></div>
+          <div id="evo-tl"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== AULAS ===== -->
+    <div id="page-aulas" class="page">
+      <div class="topbar"><div class="ph">Aulas <span>& Turmas</span></div><button class="btn bp">+ Nova Aula</button></div>
+      <div class="g2">
+        <div class="card"><div style="height:3px;background:linear-gradient(90deg,#00b4ff,transparent)"></div><div style="padding:18px"><div style="font-family:var(--FD);font-size:18px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">🏋️ CrossFit</div><div style="font-size:12px;color:var(--muted);margin-bottom:12px">Prof. Diego · Seg, Qua, Sex 09h</div><div class="pb" style="margin-bottom:6px"><div class="pf" style="width:66%;background:#00b4ff"></div></div><div style="font-size:12px;color:var(--muted)">8/12 vagas</div></div></div>
+        <div class="card"><div style="height:3px;background:linear-gradient(90deg,#c8ff00,transparent)"></div><div style="padding:18px"><div style="font-family:var(--FD);font-size:18px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">🚴 Spinning</div><div style="font-size:12px;color:var(--muted);margin-bottom:12px">Prof.ª Carla · Ter, Qui 10h</div><div class="pb" style="margin-bottom:6px"><div class="pf" style="width:75%;background:#c8ff00"></div></div><div style="font-size:12px;color:var(--muted)">15/20 vagas</div></div></div>
+        <div class="card"><div style="height:3px;background:linear-gradient(90deg,#ff6a00,transparent)"></div><div style="padding:18px"><div style="font-family:var(--FD);font-size:18px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">⚡ Funcional</div><div style="font-size:12px;color:var(--muted);margin-bottom:12px">Prof. Lucas · Seg-Sex 06h30/18h</div><div class="pb" style="margin-bottom:6px"><div class="pf" style="width:80%;background:#ff6a00"></div></div><div style="font-size:12px;color:var(--muted)">12/15 vagas</div></div></div>
+        <div class="card"><div style="height:3px;background:linear-gradient(90deg,#a855f7,transparent)"></div><div style="padding:18px"><div style="font-family:var(--FD);font-size:18px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">🧘 Yoga & Pilates</div><div style="font-size:12px;color:var(--muted);margin-bottom:12px">Prof.ª Ana · Ter, Qui, Sáb 19h30</div><div class="pb" style="margin-bottom:6px"><div class="pf" style="width:50%;background:#a855f7"></div></div><div style="font-size:12px;color:var(--muted)">6/12 vagas</div></div></div>
+      </div>
+    </div>
+
+    <!-- ===== INSTRUTORES ===== -->
+    <div id="page-instrutores" class="page">
+      <div class="topbar"><div class="ph">Equipe de <span>Instrutores</span></div><button class="btn bp">+ Novo Instrutor</button></div>
+      <div class="g3">
+        <div class="card" style="padding:24px;text-align:center"><div class="ava" style="width:50px;height:50px;font-size:19px;margin:0 auto 14px;background:linear-gradient(135deg,#00b4ff,#c8ff00)">DM</div><div style="font-family:var(--FD);font-size:20px;font-weight:800;text-transform:uppercase">Diego Martins</div><div style="font-size:13px;color:var(--accent);margin:4px 0 12px">CrossFit · Funcional</div><div style="font-size:13px;color:var(--muted);line-height:2">CREF: 012345-G/SP<br>4 turmas · 48 alunos<br>R$ 4.200/mês</div></div>
+        <div class="card" style="padding:24px;text-align:center"><div class="ava" style="width:50px;height:50px;font-size:19px;margin:0 auto 14px;background:linear-gradient(135deg,#ff6a00,#a855f7)">CR</div><div style="font-family:var(--FD);font-size:20px;font-weight:800;text-transform:uppercase">Carla Ramos</div><div style="font-size:13px;color:var(--accent2);margin:4px 0 12px">Spinning · Cardio</div><div style="font-size:13px;color:var(--muted);line-height:2">CREF: 023456-G/SP<br>3 turmas · 60 alunos<br>R$ 3.800/mês</div></div>
+        <div class="card" style="padding:24px;text-align:center"><div class="ava" style="width:50px;height:50px;font-size:19px;margin:0 auto 14px;background:linear-gradient(135deg,#a855f7,#00b4ff)">AB</div><div style="font-family:var(--FD);font-size:20px;font-weight:800;text-transform:uppercase">Ana Beatriz</div><div style="font-size:13px;color:var(--purple);margin:4px 0 12px">Yoga · Pilates</div><div style="font-size:13px;color:var(--muted);line-height:2">CREF: 034567-G/SP<br>2 turmas · 24 alunos<br>R$ 3.200/mês</div></div>
+      </div>
+    </div>
+
+  </main>
+</div><!-- /screen-app -->
+
+<!-- MODAIS -->
+<div class="modal-ov" id="m-membro">
+  <div class="modal">
+    <div class="mh"><div class="mt">Novo <span style="color:var(--accent)">Membro</span></div><button class="mx" onclick="closeModal('m-membro')">✕</button></div>
+    <div class="mb">
+      <div class="fr"><div class="mfield"><label>Nome Completo</label><input placeholder="Nome completo"></div><div class="mfield"><label>CPF</label><input placeholder="000.000.000-00"></div></div>
+      <div class="fr"><div class="mfield"><label>Telefone</label><input placeholder="(11) 99999-9999"></div><div class="mfield"><label>Email</label><input placeholder="email@email.com" type="email"></div></div>
+      <div class="fr"><div class="mfield"><label>Plano</label><select><option>Básico — R$89</option><option>Premium — R$149</option><option>VIP — R$249</option></select></div><div class="mfield"><label>Periodicidade</label><select><option>Mensal</option><option>Trimestral</option><option>Semestral</option><option>Anual</option></select></div></div>
+      <div class="fr"><div class="mfield"><label>Professor</label><select><option>Diego Martins</option><option>Carla Ramos</option><option>Ana Beatriz</option></select></div><div class="mfield"><label>Pagamento</label><select><option>PIX</option><option>Cartão</option><option>Boleto</option></select></div></div>
+    </div>
+    <div class="mf"><button class="btn bg2-btn" onclick="closeModal('m-membro')">Cancelar</button><button class="btn bp" onclick="closeModal('m-membro')">✅ Cadastrar</button></div>
+  </div>
+</div>
+
+<div class="modal-ov" id="m-pagamento">
+  <div class="modal">
+    <div class="mh"><div class="mt">Registrar <span style="color:var(--accent2)">Pagamento</span></div><button class="mx" onclick="closeModal('m-pagamento')">✕</button></div>
+    <div class="mb">
+      <div class="mfield"><label>Membro</label><select><option>Fernando Silva</option><option>Maria Oliveira</option><option>Ana Santos</option><option>Roberto Lima</option></select></div>
+      <div class="fr"><div class="mfield"><label>Valor (R$)</label><input type="number" placeholder="0,00"></div><div class="mfield"><label>Método</label><select><option>PIX</option><option>Cartão</option><option>Boleto</option><option>Dinheiro</option></select></div></div>
+      <div class="mfield"><label>Observação</label><input placeholder="Renovação, multa..."></div>
+    </div>
+    <div class="mf"><button class="btn bg2-btn" onclick="closeModal('m-pagamento')">Cancelar</button><button class="btn bp" onclick="closeModal('m-pagamento')">✅ Confirmar</button></div>
+  </div>
+</div>
+
+<script>
+// ---- CREDENTIALS ----
+const CREDS={
+  gestor:{login:'manage',pass:'man@123456',name:'Admin Gestor',role:'Gestor Geral',ava:'A',avaBg:'linear-gradient(135deg,#00b4ff,#c8ff00)'},
+  professor:{login:'professor',pass:'pro@123456',name:'Prof. Diego',role:'Instrutor · CrossFit',ava:'D',avaBg:'linear-gradient(135deg,#c8ff00,#00b4ff)'},
+};
+let selectedRole='gestor';
+
+function selectRole(r){
+  selectedRole=r;
+  document.querySelectorAll('.role-btn').forEach(b=>b.classList.remove('sel'));
+  document.getElementById('rb-'+r).classList.add('sel');
+  // Pre-fill hints
+  document.getElementById('l-user').value=CREDS[r].login;
+  document.getElementById('l-pass').value=CREDS[r].pass;
+}
+
+// ---- LOGIN ----
+function doLogin(){
+  const u=document.getElementById('l-user').value.trim();
+  const p=document.getElementById('l-pass').value;
+  const err=document.getElementById('l-err');
+  const cr=CREDS[selectedRole];
+  if(u===cr.login&&p===cr.pass){
+    err.style.display='none';
+    applyRole(selectedRole,cr);
+    document.getElementById('screen-login').classList.remove('active');
+    const app=document.getElementById('screen-app');
+    app.classList.add('active');app.style.display='flex';
+  } else { err.style.display='block'; }
+}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.getElementById('screen-login').classList.contains('active'))doLogin();});
+
+function applyRole(role,cr){
+  // Sidebar badge
+  const rp=document.getElementById('role-pill');
+  rp.className='role-pill '+(role==='gestor'?'rp-g':'rp-p');
+  rp.textContent=role==='gestor'?'👔 Gestor Geral':'🎯 Professor';
+  // User info
+  document.getElementById('su-ava').textContent=cr.ava;
+  document.getElementById('su-ava').style.background=cr.avaBg;
+  document.getElementById('su-n').textContent=cr.name;
+  document.getElementById('su-r').textContent=cr.role;
+  // Show/hide nav items
+  document.querySelectorAll('.g-only').forEach(el=>el.style.display=role==='gestor'?'flex':'none');
+  document.querySelectorAll('.p-only').forEach(el=>el.style.display=role==='professor'?'flex':'none');
+  // Reset to first page
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('active'));
+  if(role==='gestor'){
+    document.getElementById('page-dashboard').classList.add('active');
+    document.querySelector('.ni.g-only').classList.add('active');
+  } else {
+    document.getElementById('page-alunos').classList.add('active');
+    document.querySelector('.ni.p-only').classList.add('active');
+  }
+}
+
+function doLogout(){
+  document.getElementById('screen-app').classList.remove('active');
+  document.getElementById('screen-app').style.display='none';
+  document.getElementById('screen-login').classList.add('active');
+  document.getElementById('l-pass').value='';
+}
+
+// ---- PAGE NAV ----
+function showPage(id,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('active'));
+  if(el)el.classList.add('active');
+}
+
+// ---- MODALS ----
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.modal-ov').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');}));
+
+// ---- REVENUE CHART ----
+const revData=[{m:'Out',v:28400},{m:'Nov',v:29800},{m:'Dez',v:31200},{m:'Jan',v:30500},{m:'Fev',v:33100},{m:'Mar',v:34800}];
+const maxR=Math.max(...revData.map(d=>d.v));
+const rEl=document.getElementById('revChart');
+revData.forEach((d,i)=>{
+  const pct=(d.v/maxR)*90;const l=i===revData.length-1;
+  rEl.innerHTML+=`<div class="rc"><div class="rv" style="color:${l?'#c8ff00':'#00b4ff'}">R$${(d.v/1000).toFixed(1)}k</div><div class="rb" style="height:${pct}%;background:${l?'#c8ff00':'#00b4ff'};opacity:${l?1:0.55}"></div><div class="rl">${d.m}</div></div>`;
+});
+
+// ---- EXERCISE BUILDER ----
+const defaultEx=[{n:'Supino Reto com Barra',s:'4',r:'10',c:'60kg'},{n:'Supino Inclinado (halteres)',s:'3',r:'12',c:'24kg'},{n:'Crossover no Cabo',s:'3',r:'15',c:'15'}];
+function addExercise(data={}){
+  const c=document.getElementById('ex-container');
+  const row=document.createElement('div');
+  row.className='ex-row-build';
+  row.innerHTML=`<input type="text" placeholder="Nome do exercício" value="${data.n||''}"><input type="text" placeholder="4" value="${data.s||''}" style="text-align:center"><input type="text" placeholder="10-12" value="${data.r||''}" style="text-align:center"><input type="text" placeholder="—" value="${data.c||''}" style="text-align:center"><button class="del-btn" onclick="this.parentElement.remove()">✕</button>`;
+  c.appendChild(row);
+}
+defaultEx.forEach(e=>addExercise(e));
+
+// ---- EVOLUÇÃO DATA ----
+const evoData={
+  'Fernando Silva':[
+    {d:'10/03/2026',m:{Peso:'80.2kg',Cintura:'84cm','%Gordura':'18.5%',Braço:'36cm'}},
+    {d:'10/02/2026',m:{Peso:'81.0kg',Cintura:'86cm','%Gordura':'19.2%',Braço:'35cm'}},
+    {d:'10/01/2026',m:{Peso:'82.0kg',Cintura:'87cm','%Gordura':'19.8%',Braço:'34cm'}},
+    {d:'10/12/2025',m:{Peso:'83.5kg',Cintura:'89cm','%Gordura':'21.0%',Braço:'33cm'}},
+    {d:'10/11/2025',m:{Peso:'85.0kg',Cintura:'91cm','%Gordura':'22.5%',Braço:'33cm'}},
+  ],
+  'Maria Oliveira':[
+    {d:'15/03/2026',m:{Peso:'62.0kg',Cintura:'72cm','%Gordura':'26%',Quadril:'96cm'}},
+    {d:'15/02/2026',m:{Peso:'63.5kg',Cintura:'74cm','%Gordura':'27.5%',Quadril:'97cm'}},
+    {d:'15/01/2026',m:{Peso:'65.0kg',Cintura:'77cm','%Gordura':'29%',Quadril:'99cm'}},
+  ],
+  'Fernanda Costa':[
+    {d:'20/03/2026',m:{Peso:'58.0kg',Cintura:'68cm','%Gordura':'22%',Braço:'30cm'}},
+    {d:'20/02/2026',m:{Peso:'59.0kg',Cintura:'70cm','%Gordura':'23%',Braço:'29cm'}},
+    {d:'20/01/2026',m:{Peso:'60.5kg',Cintura:'72cm','%Gordura':'24.5%',Braço:'28cm'}},
+    {d:'20/12/2025',m:{Peso:'62.0kg',Cintura:'75cm','%Gordura':'26%',Braço:'27cm'}},
+  ],
+};
+
+function loadEvo(name,init,bg){
+  document.getElementById('evo-ava').textContent=init;
+  document.getElementById('evo-ava').style.background=bg;
+  document.getElementById('evo-title').textContent=name+' — Evolução Corporal';
+  const tl=document.getElementById('evo-tl');tl.innerHTML='';
+  (evoData[name]||[]).forEach(e=>{
+    const pills=Object.entries(e.m).map(([k,v])=>`<div class="ep">${k}: <b>${v}</b></div>`).join('');
+    tl.innerHTML+=`<div class="evo-row"><div class="evo-date">${e.d}</div><div class="evo-pills">${pills}</div></div>`;
+  });
+}
+loadEvo('Fernando Silva','FS','linear-gradient(135deg,#00b4ff,#c8ff00)');
+</script>
+</body>
+</html>
